@@ -1,8 +1,10 @@
 package com.inad.dummyobjects.util;
 
 import com.inad.dummyobjects.Factory;
+import com.inad.dummyobjects.commons.FieldMetadata;
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 
-import java.lang.reflect.Field;
 import java.util.Random;
 
 /**
@@ -14,6 +16,7 @@ import java.util.Random;
  * is more convenient than hand-writing fixtures.
  * </p>
  */
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class Utils {
 
     /**
@@ -22,20 +25,26 @@ public class Utils {
     private static final Random random = new Random();
 
     /**
-     * Private constructor to prevent instantiation.
-     */
-    private Utils() {
-    }
-
-    /**
-     * Generates a random string of the specified length.
+     * Generates a string of the specified length using the supplied character set, unless the
+     * field name contains {@code lastname} or {@code name}, in which case a fixed name is returned.
      *
+     * @param field        Metadata for the field whose value is being generated.
      * @param length       The length of the string to generate.
      * @param characterSet The string containing the set of characters to choose from.
-     * @return A random string constructed from characters in {@code characterSet}.
+     * @return A generated string, or a fixed name when the field name contains {@code lastname}
+     * or {@code name}.
      */
-    public static String randomString(final int length, final String characterSet) {
+    public static String randomString(FieldMetadata field, final int length, final String characterSet) {
         final StringBuilder sb = new StringBuilder();
+        if (field != null && field.getName() != null) {
+            if (field.getName().toLowerCase().contains("lastname")) {
+                return "Gasca";
+            }
+            if (field.getName().toLowerCase().contains("name")) {
+                return "Andres";
+            }
+        }
+
         for (int i = 0; i < length; i++) {
             int index = random.nextInt(characterSet.length());
             sb.append(characterSet.charAt(index));

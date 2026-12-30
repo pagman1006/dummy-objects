@@ -1,5 +1,8 @@
 package com.inad.dummyobjects.constants;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+
 /**
  * Constants used for logging within the library.
  * <p>
@@ -8,12 +11,8 @@ package com.inad.dummyobjects.constants;
  * execution flow (e.g., identifying collections or class names).
  * </p>
  */
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class ConstantsLog {
-
-    /**
-     * Private constructor to prevent instantiation.
-     */
-    private ConstantsLog() {}
 
     /**
      * Log message used when the factory detects that a field is a Collection.

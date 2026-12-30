@@ -1,5 +1,8 @@
 package com.inad.dummyobjects.constants;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+
 /**
  * Constants used for type mapping and random generation settings.
  * <p>
@@ -9,12 +12,8 @@ package com.inad.dummyobjects.constants;
  * and the default size for collections.
  * </p>
  */
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class Constants {
-
-    /**
-     * Private constructor to prevent instantiation.
-     */
-    private Constants() {}
 
     /**
      * A string containing characters.
