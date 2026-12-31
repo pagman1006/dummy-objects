@@ -1,5 +1,7 @@
 package com.inad.dummyobjects;
 
+import com.inad.dummyobjects.commons.FieldMetadata;
+
 import java.lang.reflect.*;
 import java.math.BigDecimal;
 import java.sql.Timestamp;
@@ -75,7 +77,7 @@ public class Factory {
     private static <T> T createRecord(Class<T> clazz)
             throws NoSuchMethodException, InvocationTargetException, InstantiationException, IllegalAccessException,
             ClassNotFoundException {
-        final RecordComponent[] recordComponents = clazz.getRecordComponents();
+        final RecordComponent[] recordComponents = clazz.getRecordComponents(); // Contiene todos los datos que necesito
 
         Class<?>[] parameterTypes = Arrays.stream(recordComponents)
                 .map(RecordComponent::getType)
@@ -128,7 +130,8 @@ public class Factory {
      */
     private static <T> T createObject(final Class<T> clazz, final boolean isRecord) throws ClassNotFoundException {
         if (isRecord) {
-            return createObject(clazz);
+            final FieldMetadata fieldMetadata = new FieldMetadata(clazz, clazz.getName());
+            return createObject(fieldMetadata);
         } else {
             try {
                 final T instance = clazz.getDeclaredConstructor().newInstance();
@@ -138,7 +141,8 @@ public class Factory {
                     if (Collection.class.isAssignableFrom(field.getType())) {
                         field.set(instance, generateList(getGenericClassName(field.getGenericType())));
                     } else {
-                        field.set(instance, createObject(field.getType()));
+                        FieldMetadata fieldMetadata = new FieldMetadata(field.getType(), field.getName());
+                        field.set(instance, createObject(fieldMetadata));
                     }
                 }
                 return instance;
@@ -154,34 +158,34 @@ public class Factory {
     /**
      * Generates a value for a field or nested type based on its declared Java type.
      *
-     * @param clazz The type to generate.
+     * @param field The field to generate.
      * @param <T> The generated value type.
      * @return A value compatible with the supplied class.
      * @throws ClassNotFoundException If the type requires dynamic loading that fails.
      */
-    private static <T> T createObject(final Class<?> clazz) throws ClassNotFoundException {
-        if (clazz.isEnum()) {
-            return (T) randomEnum(clazz);
-        } else if (clazz.isPrimitive()) {
-            return generatePrimitive(clazz);
+    private static <T> T createObject(final FieldMetadata field) throws ClassNotFoundException {
+        if (field.getClazz().isEnum()) {
+            return (T) randomEnum(field.getClazz());
+        } else if (field.getClazz().isPrimitive()) {
+            return generatePrimitive(field.getClazz());
         } else {
-            return setObject(clazz);
+            return setObject(field);
         }
     }
 
     /**
      * Maps a Java type to a generated default value, including custom handling for supported JDK classes.
      *
-     * @param clazz The declared type to map.
+     * @param field The declared field to map.
      * @param <T> The inferred object type.
      * @return A generated instance or scalar value matching the class.
      * @throws ClassNotFoundException If the type is not a supported built-in and cannot be dynamically loaded.
      */
-    private static <T> T setObject(final Class<?> clazz) throws ClassNotFoundException {
-        final String typeName = clazz.getSimpleName().toLowerCase();
-        T obj = null;
+    private static <T> T setObject(final FieldMetadata field) throws ClassNotFoundException {
+        final String typeName = field.getClazz().getSimpleName().toLowerCase();
+        T obj;
         switch (typeName) {
-            case STRING -> obj = (T) randomString(10, LETTERS);
+            case STRING -> obj = (T) randomString(field, 10, LETTERS);
             case INTEGER -> obj = (T) randomNumber(1, 10);
             case LONG -> obj = (T) randomNumber(10L, 100L);
             case FLOAT -> obj = (T) randomNumber(10f, 100f);
@@ -195,7 +199,7 @@ public class Factory {
             case LOCAL_DATE_TIME -> obj = (T) LocalDateTime.now();
             case LOCAL_TIME -> obj = (T) LocalDateTime.now().toLocalTime();
             default -> {
-                final String className = clazz.getTypeName();
+                final String className = field.getClazz().getTypeName();
                 final Class<?> classObject = Class.forName(className);
                 obj = (T) create(classObject);
             }

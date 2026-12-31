@@ -1,9 +1,13 @@
 package com.inad.dummyobjects.util;
 
 import com.inad.dummyobjects.Factory;
+import com.inad.dummyobjects.commons.FieldMetadata;
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 
-import java.lang.reflect.Field;
 import java.util.Random;
+
+import static com.inad.dummyobjects.constants.Constants.*;
 
 /**
  * Provides small random-value helpers used by {@link Factory} to generate realistic dummy data.
@@ -14,6 +18,7 @@ import java.util.Random;
  * is more convenient than hand-writing fixtures.
  * </p>
  */
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class Utils {
 
     /**
@@ -22,19 +27,30 @@ public class Utils {
     private static final Random random = new Random();
 
     /**
-     * Private constructor to prevent instantiation.
-     */
-    private Utils() {
-    }
-
-    /**
-     * Generates a random string of the specified length.
+     * Generates a string of the specified length using the supplied character set, unless the
+     * field name contains {@code lastname} or {@code name}, in which case a fixed name is returned.
      *
+     * @param field        Metadata for the field whose value is being generated.
      * @param length       The length of the string to generate.
      * @param characterSet The string containing the set of characters to choose from.
-     * @return A random string constructed from characters in {@code characterSet}.
+     * @return A generated string, or a fixed name when the field name contains {@code lastname}
+     * or {@code name}.
      */
-    public static String randomString(final int length, final String characterSet) {
+    public static String randomString(FieldMetadata field, final int length, final String characterSet) {
+        if (field != null && field.getName() != null) {
+            if (field.getName().toLowerCase().contains(LAST_NAME)) {
+                return LIST_LAST_NAMES[random.nextInt(LIST_LAST_NAMES.length)];
+            }
+            if (field.getName().toLowerCase().contains(NAME)) {
+                return LIST_NAMES[random.nextInt(LIST_NAMES.length)];
+            }
+            if (field.getName().toLowerCase().contains(EMAIL)) {
+                return LIST_EMAILS[random.nextInt(LIST_EMAILS.length)];
+            }
+            if (field.getName().toLowerCase().contains(PHONE)) {
+                return DEFAULT_PHONE;
+            }
+        }
         final StringBuilder sb = new StringBuilder();
         for (int i = 0; i < length; i++) {
             int index = random.nextInt(characterSet.length());
@@ -90,7 +106,7 @@ public class Utils {
      * Selects a random constant from the supplied enum type.
      *
      * @param clazz The enum class to sample from.
-     * @param <T> The enum type.
+     * @param <T>   The enum type.
      * @return A randomly selected enum constant, or {@code null} when the enum has no constants.
      * @throws ClassCastException If the supplied class is not an enum.
      */

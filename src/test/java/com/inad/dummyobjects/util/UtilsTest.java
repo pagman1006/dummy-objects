@@ -4,8 +4,6 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.RepeatedTest;
 import org.junit.jupiter.api.Test;
 
-import java.lang.reflect.Field;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 class UtilsTest {
@@ -17,7 +15,7 @@ class UtilsTest {
     void randomStringTest() {
         String charset = "abc";
         int length = 10;
-        String result = Utils.randomString(length, charset);
+        String result = Utils.randomString(null, length, charset);
 
         assertEquals(length, result.length(), "The generated string length is incorrect");
         for (char c : result.toCharArray()) {
@@ -28,7 +26,7 @@ class UtilsTest {
     @Test
     @DisplayName("randomString with length 0 returns empty string")
     void randomStringEmptyTest() {
-        String result = Utils.randomString(0, "abc");
+        String result = Utils.randomString(null, 0, "abc");
         assertEquals("", result);
     }
 
