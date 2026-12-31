@@ -97,7 +97,7 @@ class FactoryTest {
         assertNotNull(personRecord.birthDate(), "Record should not be null");
         assertNotNull(personRecord.lastName(), "Record should not be null");
         assertNotNull(personRecord.phones(), "Record should not be null");
-        assertNotNull(personRecord.phones().get(0).getNumber(), "Record should not be null");
+        assertNotNull(personRecord.phones().get(0).getPhoneNumber(), "Record should not be null");
         assertNotNull(personRecord.phones().get(0).getPhoneType(), "Record should not be null");
 
     }
