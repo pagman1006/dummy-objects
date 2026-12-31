@@ -10,6 +10,7 @@ The project uses reflection to inspect Java classes and records, then fills thei
 - Create a collection of populated instances with `Factory.create(Class<T>, int)`
 - Supports primitive and wrapper types
 - Supports `String`, `Date`, `BigDecimal`, `Instant`, `LocalDate`, `LocalDateTime`, `LocalTime`, and `Timestamp`
+- Uses predefined values for fields named `name` or `lastName`; `phone`, and `email` fields are populated based on their declared Java types
 - Supports enums, lists, and nested object graphs
 - Works with Java records as well as regular classes
 
@@ -21,7 +22,7 @@ Add the dependency to your Maven project:
 <dependency>
     <groupId>io.github.pagman1006</groupId>
     <artifactId>dummy-objects</artifactId>
-    <version>2.0.0</version>
+    <version>3.0.0</version>
 </dependency>
 ```
 

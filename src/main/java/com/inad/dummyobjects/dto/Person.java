@@ -54,10 +54,23 @@ public class Person {
      */
     private List<Phone> phones;
     /**
-     * LocalDateTime, LocalDate, LocalTime, Timestamp
+     * The email of the person.
+     */
+    private String email;
+    /**
+     * The person's local calendar date.
      */
     private LocalDate localDate;
+    /**
+     * The person's local time of day.
+     */
     private LocalTime localTime;
+    /**
+     * The person's local date and time.
+     */
     private LocalDateTime localDateTime;
+    /**
+     * The timestamp associated with the person.
+     */
     private Timestamp timestamp;
 }
