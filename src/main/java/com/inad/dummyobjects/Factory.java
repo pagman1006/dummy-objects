@@ -55,7 +55,7 @@ public class Factory {
      */
     public static <T> T create(final Class<T> className) {
         try {
-            return className.isRecord() ? createRecord(className) : createObject(className, false);
+            return className.isRecord() ? createRecord(className) : createObject(className, false, null);
         } catch (InvocationTargetException | NoSuchMethodException | InstantiationException | IllegalAccessException |
                  ClassNotFoundException e) {
             throw new RuntimeException(e);
@@ -115,7 +115,8 @@ public class Factory {
             Type genericType = recordComponent.getGenericType();
             return generateList(getGenericClassName(genericType));
         } else {
-            return (T) createObject(recordComponent.getType(), true);
+            final FieldMetadata field = new FieldMetadata(recordComponent.getType(), recordComponent.getName());
+            return (T) createObject(recordComponent.getType(), true, field);
         }
     }
 
@@ -128,10 +129,9 @@ public class Factory {
      * @return A populated object instance.
      * @throws ClassNotFoundException If a nested or collection element type cannot be resolved.
      */
-    private static <T> T createObject(final Class<T> clazz, final boolean isRecord) throws ClassNotFoundException {
+    private static <T> T createObject(final Class<T> clazz, final boolean isRecord, final FieldMetadata recordMeta) throws ClassNotFoundException {
         if (isRecord) {
-            final FieldMetadata fieldMetadata = new FieldMetadata(clazz, clazz.getName());
-            return createObject(fieldMetadata);
+            return createObject(recordMeta);
         } else {
             try {
                 final T instance = clazz.getDeclaredConstructor().newInstance();
