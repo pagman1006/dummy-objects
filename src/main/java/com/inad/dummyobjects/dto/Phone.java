@@ -13,7 +13,7 @@ public class Phone {
     /**
      * The phone number.
      */
-    private String number;
+    private String phoneNumber;
     /**
      * The type of the phone number.
      */

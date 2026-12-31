@@ -7,6 +7,8 @@ import lombok.NoArgsConstructor;
 
 import java.util.Random;
 
+import static com.inad.dummyobjects.constants.Constants.*;
+
 /**
  * Provides small random-value helpers used by {@link Factory} to generate realistic dummy data.
  * <p>
@@ -35,16 +37,21 @@ public class Utils {
      * or {@code name}.
      */
     public static String randomString(FieldMetadata field, final int length, final String characterSet) {
-        final StringBuilder sb = new StringBuilder();
         if (field != null && field.getName() != null) {
-            if (field.getName().toLowerCase().contains("lastname")) {
-                return "Gasca";
+            if (field.getName().toLowerCase().contains(LAST_NAME)) {
+                return LIST_LAST_NAMES[random.nextInt(LIST_LAST_NAMES.length)];
             }
-            if (field.getName().toLowerCase().contains("name")) {
-                return "Andres";
+            if (field.getName().toLowerCase().contains(NAME)) {
+                return LIST_NAMES[random.nextInt(LIST_NAMES.length)];
+            }
+            if (field.getName().toLowerCase().contains(EMAIL)) {
+                return LIST_EMAILS[random.nextInt(LIST_EMAILS.length)];
+            }
+            if (field.getName().toLowerCase().contains(PHONE)) {
+                return DEFAULT_PHONE;
             }
         }
-
+        final StringBuilder sb = new StringBuilder();
         for (int i = 0; i < length; i++) {
             int index = random.nextInt(characterSet.length());
             sb.append(characterSet.charAt(index));
@@ -99,7 +106,7 @@ public class Utils {
      * Selects a random constant from the supplied enum type.
      *
      * @param clazz The enum class to sample from.
-     * @param <T> The enum type.
+     * @param <T>   The enum type.
      * @return A randomly selected enum constant, or {@code null} when the enum has no constants.
      * @throws ClassCastException If the supplied class is not an enum.
      */

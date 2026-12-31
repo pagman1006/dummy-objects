@@ -130,12 +130,12 @@ public class Factory {
      */
     private static <T> T createObject(final Class<T> clazz, final boolean isRecord) throws ClassNotFoundException {
         if (isRecord) {
-            FieldMetadata fieldMetadata = new FieldMetadata(clazz, clazz.getName());
+            final FieldMetadata fieldMetadata = new FieldMetadata(clazz, clazz.getName());
             return createObject(fieldMetadata);
         } else {
             try {
                 final T instance = clazz.getDeclaredConstructor().newInstance();
-                final Field[] fields = clazz.getDeclaredFields(); // Contiene todos los datos que necesito
+                final Field[] fields = clazz.getDeclaredFields();
                 for (final Field field : fields) {
                     field.trySetAccessible();
                     if (Collection.class.isAssignableFrom(field.getType())) {
